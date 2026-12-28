@@ -31,15 +31,25 @@ japan_units = an_units.loc[an_units['nationality'] == 'Japan']
 allied_unit_list = [CombatUnit(**kwargs) for kwargs in allied_units.to_dict(orient='records')]
 japan_unit_list = [CombatUnit(**kwargs) for kwargs in japan_units.to_dict(orient='records')]
 
-allied_options = []
 
-for unit in allied_unit_list:
-    allied_options.append({"label": unit.unit_name, "value": unit.unit_id})
+def unit_option(unit):
+    return {
+        'label': html.Span([
+            html.Img(
+                src=app.get_asset_url(f'static/images/{unit.image_name_front}'),
+                height=32,
+                style={'marginRight': '8px'},
+                alt='',
+            ),
+            html.Span(unit.unit_name),
+        ]),
+        'value': unit.unit_id,
+        'search': unit.unit_name,
+    }
 
-japan_options = []
 
-for unit in japan_unit_list:
-    japan_options.append({"label": unit.unit_name, "value": unit.unit_id})
+allied_options = [unit_option(unit) for unit in allied_unit_list]
+japan_options = [unit_option(unit) for unit in japan_unit_list]
 
 
 def plot_expected_winner(df_results):
@@ -476,9 +486,10 @@ tab_cards = dbc.Card(
 
 tabs = dbc.Tabs(
     [
-        dbc.Tab(tab_combat, label='Air/Naval Combat'),
-        dbc.Tab(tab_cards, label='Card Analysis'),
-    ]
+        dbc.Tab(tab_combat, label='Air/Naval Combat', tab_id='combat'),
+        dbc.Tab(tab_cards, label='Card Analysis', tab_id='cards'),
+    ],
+    active_tab='combat',
 )
 
 """Tabs END"""
