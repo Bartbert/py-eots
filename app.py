@@ -953,4 +953,4 @@ def analyze_cards(n_clicks, acts_username_value, acts_password_value, acts_game_
 
 
 if __name__ == '__main__':
-    app.run_server(debug=True, port=8888)
+    app.run(debug=True, port=8888)
